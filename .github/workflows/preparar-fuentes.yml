@@ -1,0 +1,22 @@
+name: Preparar árbol de Margen
+on:
+  push:
+    paths:
+      - .github/workflows/preparar-fuentes.yml
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar y extraer las fuentes del proyecto
+        shell: bash
+        run: |
+          echo 'e87fbee16dd6a4238ba604a9ff243c0ba6237fc76cdd5e0932ff87c8d607f0ff  margen-fuentes.zip' | sha256sum --check
+          unzip -q margen-fuentes.zip
+          git rm margen-fuentes.zip
+          git add src recursos package.json package-lock.json README.md netlify.toml .editorconfig .gitignore .nvmrc .posthtmlrc .stylelintrc.json
+          git add --force dist
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publicar las cuatro páginas, sus fuentes y la versión de producción'
+          git push
