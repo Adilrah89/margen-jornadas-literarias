@@ -1,0 +1,13 @@
+@use "variables" as v;
+
+$primary: v.$accent;
+$body-color: v.$ink;
+$body-bg: v.$paper;
+$border-radius: .2rem;
+$btn-font-weight: 650;
+$accordion-button-active-bg: #ece5d6;
+$badge-color: v.$ink;
+$badge-font-size: .875rem;
+$card-border-color: v.$rule;
+
+@import "bootstrap/scss/bootstrap";

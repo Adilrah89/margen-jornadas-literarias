@@ -1,0 +1,18 @@
+@use "../variables" as v;
+
+@layer componentes {
+  .laboratorio { container: taller / inline-size; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2rem; }
+  .borrador { flex: 2 1 31rem; min-width: 0; padding: clamp(1.1rem, 3cqi, 2.8rem); background: #ece7d8; background: oklch(93% .024 82); }
+  .bases { min-width: 0; flex: 1 1 18rem; }
+  .borrador h2, .bases h2 { font-size: 2.3rem; }
+  .borrador label { display: block; margin-block: 1.1rem .35rem; font-weight: bold; }
+  .borrador textarea { min-height: 12rem; min-height: min(36svh, 22rem); }
+  .borrador__pie { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; margin-block: 1rem; }
+  .borrador__aviso { margin: 0; font-size: .95rem; }
+  .borrador output[data-exceso="true"] { color: #812919; font-weight: bold; }
+}
+@layer ajustes {
+  @container taller (min-width: 40rem) {
+    .borrador__pie { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+}

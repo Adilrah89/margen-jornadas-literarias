@@ -1,0 +1,13 @@
+@use "../variables" as v;
+
+.ponentes { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 0; list-style: none; }
+.ficha { flex: 1 1 19rem; min-width: 0; container: ficha / inline-size; }
+.ficha__cuerpo { height: 100%; padding: v.rem(24); background: #f1eddf; }
+.ficha__cuerpo h2 { font-size: 2.15rem; }
+.ficha__sello { display: grid; place-content: center; width: 4.4rem; aspect-ratio: 1; border: 1px solid currentcolor; margin-bottom: 1.5rem; background: #292740; color: v.$paper; font: italic 2.35rem v.$serif; letter-spacing: -.1em; }
+.ficha:nth-child(3n + 2) .ficha__sello { background: #8b3526; }
+.ficha:nth-child(3n) .ficha__sello { background: #385244; }
+.ficha__hora { margin: .4rem 0 0; border: 1px solid v.$rule; align-self: flex-start; }
+@container ficha (min-width: 25rem) {
+  .ficha__cuerpo { display: grid; grid-template-columns: 4.4rem 1fr; gap: 1rem; }
+}

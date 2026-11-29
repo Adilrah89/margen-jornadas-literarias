@@ -1,0 +1,35 @@
+{
+  "name": "margen-jornadas-literarias",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Margen. Jornadas de escritura y concurso de microrrelato.",
+  "scripts": {
+    "dev": "parcel --target web -p 8123",
+    "build": "parcel build --target web --no-source-maps",
+    "lint": "stylelint \"src/assets/styles/**/*.scss\""
+  },
+  "dependencies": {
+    "@popperjs/core": "2.11.8",
+    "bootstrap": "5.3.8",
+    "lodash.debounce": "4.0.8"
+  },
+  "devDependencies": {
+    "@parcel/transformer-sass": "2.16.4",
+    "parcel": "2.16.4",
+    "posthtml-include": "2.0.1",
+    "postcss-scss": "4.0.9",
+    "sass": "1.92.1",
+    "stylelint": "17.16.0",
+    "stylelint-scss": "7.4.0"
+  },
+  "targets": {
+    "web": {
+      "context": "browser",
+      "publicUrl": "./",
+      "source": "src/*.html",
+      "engines": {
+        "browsers": "last 2 versions, > 0.5%, not dead"
+      }
+    }
+  }
+}

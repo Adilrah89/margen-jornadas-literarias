@@ -1,0 +1,11 @@
+@use "sass:math";
+
+$ink: #23223b;
+$paper: #faf7ee;
+$accent: #a53824;
+$rule: #cec8bc;
+$serif: Georgia, "Times New Roman", serif;
+
+@function rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}

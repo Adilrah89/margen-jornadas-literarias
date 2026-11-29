@@ -1,0 +1,40 @@
+@use "variables" as v;
+
+@layer base, componentes, ajustes;
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  :where(h1, h2, h3, p, figure) { margin: 0; }
+}
+
+body { background: v.$paper; color: v.$ink; }
+h1, h2, h3, .marca { font-family: v.$serif; }
+h1, h2 { font-weight: 500; letter-spacing: -.055em; }
+h1 { font-size: clamp(3.4rem, 7.8vw, 7rem); line-height: .96; }
+h2 { font-size: clamp(2.1rem, 4.8vw, 4rem); line-height: 1.05; }
+h3 { font-size: 1.6rem; }
+a { color: v.$accent; }
+:focus-visible { outline: .2rem solid #1d5795; outline-offset: .2rem; }
+.marco { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.marca { font-size: 2.4rem; font-weight: 700; letter-spacing: -.085em; line-height: 1; color: inherit; text-decoration: none; }
+.marca span, .apertura h1 span { color: v.$accent; }
+.cabecera { border-bottom: 1px solid v.$rule; }
+.cabecera__fila, .pie__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.15rem; }
+.menu { display: flex; flex-wrap: wrap; gap: .3rem clamp(.75rem, 2vw, 1.8rem); }
+.menu a { color: inherit; text-decoration: none; font-size: .97rem; padding-block: .4rem; }
+.menu a:is(:hover, [aria-current="page"]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .42em; text-decoration-color: v.$accent; }
+.salto { position: absolute; top: 0; left: 1rem; transform: translateY(-140%); z-index: 2; background: white; padding: .75rem; }
+.salto:focus { transform: none; }
+.rotulo { font-size: .875rem; line-height: 1.45; letter-spacing: .065em; text-transform: uppercase; font-weight: 650; }
+.apertura { max-width: 48rem; padding-block: clamp(3rem, 7vw, 6rem) 2.2rem; }
+.apertura h1 { margin-block: .75rem 1.15rem; }
+.apertura > p:last-child { max-width: 40rem; font-size: 1.2rem; }
+.pie { border-top: 1px solid v.$rule; margin-top: 4rem; }
+.pie__fila p { font-size: .95rem; margin: 0; }
+.btn { padding: .72rem 1.2rem; }
+figcaption { padding-block: .5rem; font-size: .875rem; }
+img { max-width: 100%; }

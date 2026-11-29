@@ -1,0 +1,7 @@
+@use "sass:meta";
+
+@layer framework, base, componentes, ajustes;
+
+@layer framework {
+  @include meta.load-css("dependencies");
+}
